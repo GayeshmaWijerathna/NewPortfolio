@@ -1,5 +1,5 @@
 var typed = new Typed(".typing-2", {
-    strings: ["Full Stack Developer","Web Designer" , "QA Engineer"],
+    strings: ["Full Stack Developer", "Spring Boot + Angular Dev", "Media Tech Engineer"],
     typeSpeed: 100,
     backSpeed: 50,
     loop: true

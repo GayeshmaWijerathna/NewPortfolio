@@ -395,15 +395,21 @@ img {
 .row{
     display: flex;
     justify-content: space-around;
-    align-items: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 1.5rem;
     margin: auto;
     left: 0;
     right: 0;
     width: 90vw;
+    padding-bottom: 2rem;
 }
 .col{
     width: 350px;
-    height: 355px;
+    max-width: 100%;
+    min-height: 355px;
+    padding: 1rem .75rem 1.5rem;
+    transition: transform .3s;
 
     background: rgba( 242, 232, 232, 0.2 );
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
@@ -420,6 +426,9 @@ img {
 .skills__p>li{
     color: aliceblue;
 
+}
+.col:hover{
+    transform: translateY(-6px);
 }
 .skills__tag{
     color: #6ffff2;
@@ -690,4 +699,77 @@ img {
     .home__img {
         width: 450px;
     }
+}
+
+/*===== EXPERIENCE =====*/
+.exp__container{
+    max-width: 860px;
+}
+.exp__card{
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(13, 23, 48, .10);
+    border-left: 5px solid var(--first-color);
+    transition: transform .3s, box-shadow .3s;
+}
+.exp__card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(13, 23, 48, .16);
+}
+.exp__head{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.exp__role{
+    font-size: var(--h2-font-size);
+    color: var(--second-color);
+    margin: 0;
+}
+.exp__company{
+    color: var(--first-color);
+    font-weight: var(--font-semi);
+    margin: .25rem 0 0;
+}
+.exp__badge{
+    background: var(--first-color);
+    color: #fff;
+    font-size: var(--smaller-font-size);
+    padding: .3rem .9rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    animation: exp-pulse 2s infinite;
+}
+@keyframes exp-pulse{
+    0%,100%{ box-shadow: 0 0 0 0 rgba(4, 204, 187, .5); }
+    50%    { box-shadow: 0 0 0 8px rgba(4, 204, 187, 0); }
+}
+.exp__list{
+    padding-left: 1.2rem;
+    margin-bottom: 1.25rem;
+}
+.exp__list li{
+    list-style: disc;
+    margin-bottom: .5rem;
+    line-height: 1.6;
+}
+.exp__tags{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+.exp__tags span{
+    background: rgba(4, 204, 187, .12);
+    color: #038a7f;
+    font-size: var(--smaller-font-size);
+    font-weight: var(--font-semi);
+    padding: .3rem .8rem;
+    border-radius: 8px;
+}
+@media screen and (max-width: 576px){
+    .exp__card{ padding: 1.4rem; }
+    .exp__head{ flex-direction: column; }
 }
